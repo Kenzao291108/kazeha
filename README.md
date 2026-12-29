@@ -1,35 +1,42 @@
-# READ THIS BEFORE OPENING ANY ISSUE OR PR
-
-this is not a general-purpose shell. it's my own personal shell, and i'm not accepting any PRs or issues for new features. If you wanna add something, fork it yourself.
-
 <div align="center">
-  <h1>suzuha (Future Widget #008)</h1>
-  <p><strong>My amane config.</strong><br>
-  An opinionated Wayland desktop shell written in Rust with amane, built for Niri.</p>
+  <h1>kazeha</h1>
+  <p><strong>My personal MangoWM desktop shell built with Amane.</strong><br>
+  Ported and customized from <a href="https://github.com/MystiaFin/suzuha">MystiaFin/suzuha</a> for <strong>MangoWM</strong> and <strong>Arch Linux</strong>, powered by <a href="https://github.com/MystiaFin/amane">Amane</a> (<code>0.1.3</code>).</p>
 
   <p>
-    <img alt="amane 0.1" src="https://img.shields.io/badge/AMANE-0.1-89b4fa?style=flat-square&labelColor=181825">
-    <img alt="Niri" src="https://img.shields.io/badge/COMPOSITOR-NIRI-89b4fa?style=flat-square&labelColor=181825">
+    <img alt="amane 0.1.3" src="https://img.shields.io/badge/AMANE-0.1.3-89b4fa?style=flat-square&labelColor=181825">
+    <img alt="MangoWM" src="https://img.shields.io/badge/COMPOSITOR-MANGOWM-89b4fa?style=flat-square&labelColor=181825">
+    <img alt="Arch Linux" src="https://img.shields.io/badge/OS-ARCH_LINUX-89b4fa?style=flat-square&labelColor=181825">
     <img alt="Rust" src="https://img.shields.io/badge/LANGUAGE-RUST-89b4fa?style=flat-square&labelColor=181825">
   </p>
 </div>
 
-## Preview
+> [!NOTE]
+> **Credits:** This repository is a MangoWM + Arch Linux port of [MystiaFin/suzuha](https://github.com/MystiaFin/suzuha) (originally created for Niri by Vrnc林 / MystiaFin). Original git history is preserved.
 
-https://github.com/user-attachments/assets/019e85b0-a3cb-4189-8a25-d7fd998534ea
+## What's Changed from Upstream `suzuha`
+
+- **MangoWM integration:** Power menu logout uses `mmsg dispatch quit` and screen recording queries the active monitor via `mmsg get all-monitors | jq`
+- **Arch Linux paths & fonts:** Uses `/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga` for Pomodoro, `Rubik` for body text, and `JetBrainsMono Nerd Font` for icons/symbols
+- **`amane 0.1.3` compatibility:** Migrated deprecated `anchor_*` calls to `align_*` and updated `Cargo.lock`
+- **Wallpaper picker upgrades:**
+  - Ensures `~/.local/state/amane/` exists before watching/writing wallpaper selection (fixes first-run crash)
+  - Live type-to-search (multi-word, case-insensitive) with match counter and filename caption
+  - Recursive scanning of subfolders inside `~/Pictures/Wallpapers`
+  - Mouse-wheel/touchpad scrolling and click-centered-card to apply
 
 ## Overview
 
-suzuha is my personal amane configuration: a full desktop shell in Rust rather than a pile of separate widgets. It started as a rewrite of my [JAQC-shell](https://github.com/MystiaFin/shell) Quickshell config, so the two look and feel pretty much the same.
+kazeha is a full desktop shell in Rust built with [amane](https://github.com/MystiaFin/amane), based on MystiaFin's [suzuha](https://github.com/MystiaFin/suzuha) (originally rewritten from [JAQC-shell](https://github.com/MystiaFin/shell)).
 
 ### Included
 
-- Status bar with workspaces, system information, clock, media, and a pomodoro pill
+- Status bar with workspaces/tags, system information, clock, media, and a pomodoro pill
 - Liquid shader that lets the bar and panels flow into each other, with rounded screen corners
 - Application launcher with a `>` command mode and a tmux project picker
 - Control center with media controls and a cava visualizer
 - Utility panel with Wi-Fi, Bluetooth, brightness, calendar, notifications, and a screen recorder
-- Wallpaper picker with animated transitions and shuffle
+- Wallpaper picker with live search, recursive subfolder scan, animated transitions, and shuffle
 - Wallpaper-derived dynamic color palette, plus fixed Gruvbox and Catppuccin schemes
 - Floating desktop widgets that place themselves around the wallpaper
 - Pomodoro timer
@@ -45,7 +52,7 @@ suzuha is my personal amane configuration: a full desktop shell in Rust rather t
 Clone the repository as your amane config:
 
 ```sh
-git clone https://github.com/MystiaFin/suzuha.git ~/.config/amane
+git clone https://github.com/Kenzao291108/kazeha.git ~/.config/amane
 ```
 
 Build the shell, then launch it:
@@ -57,26 +64,22 @@ amane run
 
 `amane run` only starts the compiled shell, so run `amane compile` again after pulling changes. While editing the config, `amane dev` rebuilds and restarts it on every save.
 
-Or start it with Niri:
+Or start it automatically with MangoWM (`~/.config/mango/config.conf`):
 
-```kdl
-spawn-at-startup "amane" "run"
+```ini
+exec_once=amane run
 ```
-
-> [!NOTE]
-> This config is built around Niri. Some parts, like the power menu and the wallpaper sitting behind the overview, expect Niri and are not expected to work unchanged on other compositors.
 
 ## Dependencies
 
 ### Required
 
-- **amane**
-- **Niri**
-- **Poppins**
-- **JetBrains Mono Nerd Font**
-- **Symbols Nerd Font**
-- **Material Design Icons**
+- **amane** (`0.1.3` — [Kenzao291108/amane `mango-fix`](https://github.com/Kenzao291108/amane/tree/mango-fix) recommended for key repeat and layer-hide focus fix on MangoWM)
+- **MangoWM** (`mmsg`)
+- **Rubik** (body font)
+- **JetBrainsMono Nerd Font** (icons and symbols)
 - **curl**
+- **jq** (active monitor lookup for screen recorder)
 
 ### Optional
 
@@ -99,11 +102,11 @@ These are only needed for their corresponding features:
 
 ## IPC
 
-Everything is driven through `amane ipc call`, so it is easy to bind in Niri:
+Everything is driven through `amane ipc call`, so it is easy to bind in MangoWM (`~/.config/mango/config.conf`):
 
-```kdl
-Mod+Space { spawn "amane" "ipc" "call" "launcher" "toggle"; }
-Mod+Shift+W { spawn "amane" "ipc" "call" "wallpaper" "toggle"; }
+```ini
+bind=SUPER,space,spawn,amane ipc call launcher toggle
+bind=SUPER+SHIFT,w,spawn,amane ipc call wallpaper toggle
 ```
 
 <details>
