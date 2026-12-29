@@ -41,7 +41,7 @@ pub const PAUSE_ICON: &str = "\u{f03e4}";
 const RESET_ICON: &str = "\u{f0453}";
 
 const SOUND: &str =
-    "/run/current-system/sw/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga";
+    "/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga";
 
 #[derive(Clone, Copy, PartialEq)]
 enum Mode {

@@ -115,9 +115,9 @@ pub fn toggle() {
         recorder.modules = mix();
     }
 
-    // ponytail: parses niri's text output for the focused monitor, use --json if that format changes
+    // queries mangowm's IPC for the focused monitor name
     let script = format!(
-        "mkdir -p ~/Videos && exec wf-recorder -o \"$(niri msg focused-output | sed -n 's/.*(\\(.*\\))/\\1/p;q')\" {} -f ~/Videos/$(date +%F_%H-%M-%S).mp4",
+        "mkdir -p ~/Videos && exec wf-recorder -o \"$(mmsg get all-monitors | jq -r '.monitors[] | select(.active) | .name' | head -n1)\" {} -f ~/Videos/$(date +%F_%H-%M-%S).mp4",
         recorder.audio.flag()
     );
 

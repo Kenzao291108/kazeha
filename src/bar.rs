@@ -127,7 +127,7 @@ pub fn view(monitor: &Monitor) -> LayerWindow {
     LayerWindow::new()
         .width(Full)
         .height(window_height)
-        .anchor_vertical(edge)
+        .align_vertical(edge)
         .layer(Layer::Top)
         .space(space)
         .child(

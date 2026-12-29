@@ -1,5 +1,5 @@
 // the family names fontconfig knows
-pub const BODY: &str = "Poppins";
+pub const BODY: &str = "Rubik";
 pub const NERD: &str = "JetBrainsMono Nerd Font";
-pub const SYMBOLS: &str = "Symbols Nerd Font";
-pub const MATERIAL: &str = "Material Design Icons";
+pub const SYMBOLS: &str = "JetBrainsMono Nerd Font";
+pub const MATERIAL: &str = "JetBrainsMono Nerd Font";

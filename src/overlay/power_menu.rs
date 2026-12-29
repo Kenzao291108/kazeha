@@ -71,7 +71,7 @@ const ACTIONS: [Action; ACTION_COUNT] = [
     Action {
         label: "Logout",
         icon: "\u{f0343}",
-        command: "niri msg action quit --skip-confirmation",
+        command: "mmsg dispatch quit",
         danger: false,
     },
 ];

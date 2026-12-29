@@ -97,7 +97,7 @@ pub fn view(monitor: &Monitor) -> LayerWindow {
     LayerWindow::new()
         .width(Full)
         .height(height)
-        .anchor_vertical(Vertical::Middle)
+        .align_vertical(Vertical::Middle)
         .layer(Layer::Overlay)
         .space(Zone::Ignore)
         .keyboard(keyboard)

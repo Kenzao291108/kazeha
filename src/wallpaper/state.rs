@@ -1,6 +1,7 @@
 use std::env;
 use std::fs;
 use std::hash::{BuildHasher, RandomState};
+use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -75,7 +76,9 @@ impl Service for Wallpaper {
 
     fn listen() {
         // made first, so a choice made during the intro is still seen
-        let changes = amane::watch_file(&selection_file());
+        let file = selection_file();
+        ensure_selection_dir(&file);
+        let changes = amane::watch_file(&file);
 
         play_intro();
 
@@ -183,9 +186,19 @@ fn read_selection() -> String {
     String::from(path)
 }
 
+fn ensure_selection_dir(path: &str) {
+    if let Some(folder) = Path::new(path).parent() {
+        let _ = fs::create_dir_all(folder);
+    }
+}
+
 // the service sees the file change and reveals the new wallpaper
 pub fn choose(path: &str) {
+    let file = selection_file();
+    ensure_selection_dir(&file);
     let url = format!("file://{path}");
 
-    fs::write(selection_file(), url).expect("failed to write wallpaper selection");
+    if let Err(error) = fs::write(&file, url) {
+        eprintln!("amane: failed to write wallpaper selection: {error}");
+    }
 }
