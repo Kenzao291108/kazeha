@@ -11,7 +11,7 @@ use crate::theme::Theme;
 // milliseconds the pill takes to open and close
 const DURATION: u64 = 420;
 
-const TEXT_SIZE: f32 = 13.0;
+const TEXT_SIZE: f32 = 14.5;
 
 // the pill's width, and the last text shown so it stays while the pill closes
 struct Shown {
@@ -43,7 +43,7 @@ pub fn view(theme: &Theme) -> Option<Rectangle> {
         }
 
         // the icon is about 9px wide, then a 7px gap and 20px of padding
-        let full = 9.0 + 7.0 + pill::text_width(&shown.text, TEXT_SIZE) + 20.0;
+        let full = 11.0 + 7.0 + pill::text_width(&shown.text, TEXT_SIZE) + 22.0;
 
         let target = if status.is_some() { full } else { 0.0 };
 
@@ -63,7 +63,7 @@ pub fn view(theme: &Theme) -> Option<Rectangle> {
         };
 
         let icon = Text::new(icon)
-            .size(14.0)
+            .size(16.0)
             .font(fonts::NERD)
             .color(theme.on_accent);
 

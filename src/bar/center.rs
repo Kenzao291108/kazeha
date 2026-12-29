@@ -16,15 +16,15 @@ use crate::theme::Theme;
 const MEDIA_ICON: &str = "󰎈";
 
 // longer song text is cut off
-const MEDIA_CHARACTERS: usize = 32;
+const MEDIA_CHARACTERS: usize = 28;
 
-const MEDIA_TEXT_SIZE: f32 = 13.0;
+const MEDIA_TEXT_SIZE: f32 = 14.5;
 
 // the room at the pill's ends, and between the rings and the song
-const PADDING: f32 = 10.0;
+const PADDING: f32 = 12.0;
 const SECTION_GAP: f32 = 12.0;
 
-const RING_SIZE: f32 = 18.0;
+const RING_SIZE: f32 = 21.0;
 const RING_THICKNESS: f32 = 4.0;
 
 // how far one wheel step moves a level
@@ -179,7 +179,7 @@ fn song(theme: &Theme) -> (Row, f32) {
     let text = shorten(&text);
 
     let icon = Text::new(MEDIA_ICON)
-        .size(14.0)
+        .size(16.0)
         .font(fonts::NERD)
         .color(theme.success);
 
@@ -234,7 +234,7 @@ fn clock(theme: &Theme) -> Row {
 
     Row::new(children![
         Rectangle::new().width(8.0).height(1.0),
-        pill::label(&text, 15.0, theme.text),
+        pill::label(&text, 16.5, theme.text),
     ])
     .align(Center)
 }

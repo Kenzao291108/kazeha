@@ -22,7 +22,7 @@ use reveal::Reveal;
 
 const CORNER_RADIUS: f32 = 16.0;
 
-pub const ITEM_HEIGHT: f32 = 26.0;
+pub const ITEM_HEIGHT: f32 = 30.0;
 
 // what is left of an auto-hidden bar, for the pointer to find
 const TRIGGER: f32 = 2.0;

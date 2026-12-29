@@ -17,12 +17,12 @@ use crate::theme::Theme;
 const MEMORY_ICON: &str = "󰍛";
 const TRAY_ICONS: [&str; 3] = ["󰂚", "󰖩", "󰂯"];
 
-const RING_SIZE: f32 = 24.0;
-const RING_THICKNESS: f32 = 3.0;
+const RING_SIZE: f32 = 28.0;
+const RING_THICKNESS: f32 = 3.5;
 
-// 50px of icons with 10px of padding on each side
-const TRAY_WIDTH: f32 = 70.0;
-const TRAY_PADDING: f32 = 10.0;
+// 58px of icons with 12px of padding on each side
+const TRAY_WIDTH: f32 = 82.0;
+const TRAY_PADDING: f32 = 12.0;
 
 // with the row's 10px gap this keeps 15px from the screen edge
 const EDGE: f32 = 5.0;
@@ -76,7 +76,7 @@ fn indicator(value: f32, color: Color, icon: &str, text: &str, theme: &Theme) ->
         .align_child(Center, Center)
         .child(
             Text::new(icon)
-                .size(10.0)
+                .size(12.0)
                 .font(fonts::MATERIAL)
                 .color(theme.text),
         );
@@ -85,7 +85,7 @@ fn indicator(value: f32, color: Color, icon: &str, text: &str, theme: &Theme) ->
 
     Row::new(children![
         ring_with_icon,
-        pill::label(text, 14.0, theme.text)
+        pill::label(text, 15.5, theme.text)
     ])
     .gap(6.0)
     .align(Center)
@@ -165,7 +165,7 @@ fn tray(theme: &Theme) -> Rectangle {
 
     for icon in TRAY_ICONS {
         let text = Text::new(icon)
-            .size(15.0)
+            .size(17.5)
             .font(fonts::NERD)
             .color(theme.on_accent);
 
@@ -211,15 +211,15 @@ fn recording(theme: &Theme) -> (f32, Rectangle) {
             text.clone_from(time);
         }
 
-        // 10px of padding, the dot, a 6px gap, the time, then 8px before the icons
-        let full = 10.0 + 8.0 + 6.0 + pill::text_width(text, 13.0) + 8.0;
+        // 12px of padding, the dot, a 6px gap, the time, then 8px before the icons
+        let full = 12.0 + 9.0 + 6.0 + pill::text_width(text, 14.5) + 8.0;
 
         width.to(if status.is_some() { full } else { 0.0 });
 
         let extra = width.value();
 
         let dot = Text::new(RECORDING_DOT)
-            .size(8.0)
+            .size(9.0)
             .font(fonts::NERD)
             .color(theme.on_accent);
 
@@ -229,7 +229,7 @@ fn recording(theme: &Theme) -> (f32, Rectangle) {
             .opacity(extra / full)
             .align_child(Center, Center)
             .child(
-                Row::new(children![dot, pill::label(text, 13.0, theme.on_accent)])
+                Row::new(children![dot, pill::label(text, 14.5, theme.on_accent)])
                     .gap(6.0)
                     .align(Center),
             );

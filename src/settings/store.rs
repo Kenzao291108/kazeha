@@ -20,7 +20,7 @@ const DEFAULTS: [(&str, &str); 72] = [
     ("follow_wallpaper", "true"),
     // bar
     ("bar_position", "top"),
-    ("bar_height", "40"),
+    ("bar_height", "48"),
     ("bar_auto_hide", "false"),
     ("workspace_style", "pill"),
     ("bar_logo", "true"),

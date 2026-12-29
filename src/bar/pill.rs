@@ -22,11 +22,11 @@ pub fn view(width: f32, fill: Color) -> Rectangle {
         .fill(fill)
 }
 
-// the bar's text style: Poppins, light weight
+// the bar's text style: Rubik, regular weight
 pub fn label(text: &str, size: f32, color: Color) -> Text {
     Text::new(text)
         .size(size)
         .font(fonts::BODY)
-        .weight(Weight::Light)
+        .weight(Weight::Regular)
         .color(color)
 }

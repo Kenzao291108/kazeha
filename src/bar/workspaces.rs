@@ -10,17 +10,17 @@ use crate::settings::Settings;
 use crate::theme::Theme;
 
 // the logo and the inactive dot, the active star is drawn in star.rs
-const LOGO: &str = "\u{f1105}";
+const LOGO: &str = "\u{f08c7}";
 const INACTIVE: &str = "\u{f444}";
 
-// every workspace is a 26px slot, 4px apart, inside a 32px pill
-const SLOT: f32 = 26.0;
+// every workspace is a 30px slot, 4px apart, inside a 36px pill
+const SLOT: f32 = 30.0;
 const SLOT_GAP: f32 = 4.0;
-const STRIP_HEIGHT: f32 = 32.0;
+const STRIP_HEIGHT: f32 = 36.0;
 const STRIP_PADDING: f32 = 4.0;
 
-// with the row's 10px gap this keeps 20px from the screen edge
-const EDGE: f32 = 10.0;
+// with the row's 10px gap this keeps 15px from the screen edge
+const EDGE: f32 = 5.0;
 
 pub fn view(monitor: &Monitor, theme: &Theme, width: f32) -> Row {
     let workspaces = Workspaces::read();
@@ -37,20 +37,20 @@ pub fn view(monitor: &Monitor, theme: &Theme, width: f32) -> Row {
     own.sort_by_key(|workspace| workspace.index());
 
     let logo = Rectangle::new()
-        .width(30.0)
+        .width(34.0)
         .height(STRIP_HEIGHT)
         .cursor(Pointer)
         .on_click(|_| Overlay::toggle_power_menu())
         .align_child(Center, Center)
         .child(
             Text::new(LOGO)
-                .size(28.0)
+                .size(32.0)
                 .font(fonts::NERD)
                 .color(theme.accent),
         );
 
     let name = Text::new(active_name(&own))
-        .size(14.0)
+        .size(16.0)
         .font(fonts::BODY)
         .weight(Weight::Medium)
         .color(theme.text);
@@ -159,7 +159,7 @@ fn slot(workspace: &Workspace, theme: &Theme, style: &str) -> Rectangle {
         number(workspace.index() as usize, color)
     } else {
         Text::new(INACTIVE)
-            .size(11.0)
+            .size(12.5)
             .font(fonts::SYMBOLS)
             .color(color)
     };
@@ -175,7 +175,7 @@ fn slot(workspace: &Workspace, theme: &Theme, style: &str) -> Rectangle {
 
 fn number(index: usize, color: Color) -> Text {
     Text::new(index.to_string())
-        .size(12.0)
+        .size(13.5)
         .font(fonts::BODY)
         .weight(Weight::Bold)
         .tight()
