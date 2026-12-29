@@ -65,6 +65,18 @@ pub fn view(path: &str, place: Place) -> Rectangle {
         .scale(scale)
         .translate(place.x - place.width / 2.0, place.y - place.height / 2.0)
         .cursor(Pointer)
-        .on_click(move |_| Picker::write().slide(offset))
+        .on_click(move |_| {
+            let mut picker = Picker::write();
+
+            if offset == 0 {
+                if let Some(path) = picker.selected().cloned() {
+                    crate::wallpaper::choose(&path);
+                }
+
+                picker.hide();
+            } else {
+                picker.slide(offset);
+            }
+        })
         .child(shading)
 }
