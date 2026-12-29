@@ -20,19 +20,21 @@ struct Colors {
 }
 
 // kitty and foot color files, and the open terminals recolored on the spot
-pub fn export(theme: &Theme) {
-    let colors = colors(theme);
+pub fn export(_theme: &Theme) {
+    // always derive a dark palette for terminals so bright wallpapers keep high contrast
+    let dark = theme::for_mode(Some(false));
+    let colors = colors(&dark);
 
     let folder = state_home();
 
     let kitty = format!("{folder}/terminal-colors-kitty.conf");
     let foot = format!("{folder}/terminal-colors-foot.ini");
 
-    write(&kitty, &kitty_config(theme, &colors));
-    write(&foot, &foot_config(theme, &colors));
+    write(&kitty, &kitty_config(&dark, &colors));
+    write(&foot, &foot_config(&dark, &colors));
 
     reload_kitty(&kitty);
-    recolor_foot(theme, &colors, &folder);
+    recolor_foot(&dark, &colors, &folder);
 }
 
 fn colors(theme: &Theme) -> Colors {
@@ -58,7 +60,7 @@ fn colors(theme: &Theme) -> Colors {
     let blue = harmonize(BLUE, 0.30);
 
     Colors {
-        background: theme.background,
+        background: Color::BLACK,
         foreground: theme.text,
         selection: theme.selected_surface,
         cursor: theme.accent,
