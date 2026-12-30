@@ -102,6 +102,11 @@ impl Clock {
         format!("{hours:02}:{shown} {period}")
     }
 
+    // local hour 0..23, for greetings
+    pub fn hour(&self) -> i64 {
+        self.local.rem_euclid(SECONDS_PER_DAY) / 3600
+    }
+
     // like "Tuesday, 29 Sep 2026"
     pub fn date(&self) -> String {
         let days = self.local.div_euclid(SECONDS_PER_DAY);

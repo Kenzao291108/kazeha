@@ -68,8 +68,11 @@ pub fn open_when_accepted() {
     }
 
     if Lock::read().failed() {
+        super::password::on_failed();
         return;
     }
+
+    super::password::reset();
 
     Curtain::write().dark.to(0.0);
 

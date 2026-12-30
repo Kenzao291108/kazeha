@@ -3,7 +3,7 @@ use std::process;
 use amane::{Argument, Bus, Service};
 
 use super::curtain;
-use super::password::Typing;
+use super::password;
 
 const LOGIN1: &str = "org.freedesktop.login1";
 const MANAGER_PATH: &str = "/org/freedesktop/login1";
@@ -43,7 +43,7 @@ impl Service for Logind {
 
 // every lock opens on the hint, not on the last lock's half typed state; blocks while the desktop fades
 pub fn start() {
-    Typing::write().typing = false;
+    password::reset();
 
     curtain::close();
 }
